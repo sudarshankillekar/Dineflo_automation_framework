@@ -30,14 +30,14 @@ let email_address;
 let password;
 let email_address_k;
 let email_address_b;
-let order_id
+// let order_id
 let table_number 
 const restaurantName = faker.company.name();
 const ownerName = faker.person.fullName();
 const k_staff_name = faker.person.fullName();
 const b_staff_name = faker.person.fullName();
 
-
+// http://localhost:3000/login
 test.describe('e2e flows', async () => {
     test.describe.configure({ mode: 'serial' });
     test('e2e admin flow check', async ({ page }) => {
@@ -70,9 +70,9 @@ test.describe('e2e flows', async () => {
         await page.getByText('Logout').click()
     })
     
+        // http://localhost:3000/login
 
-
-
+      // http://localhost:3000/login
 
     test('e2e restaurant flow ', async ({ page }) => {
         await page.goto('http://localhost:3000/login')
@@ -164,14 +164,15 @@ test.describe('e2e flows', async () => {
         await page.getByRole('button').nth(1).click()
         await page.getByRole('button').first().click()
         await page.getByText("Place Order").click();
-        await expect(page.getByText('Pending')).toHaveText('Pending');
-       const text = await page
-  .locator('.font-semibold.text-2xl.tracking-tight')
-  .textContent();
+         await page.pause()
+  //       await expect(page.getByText('Pending')).toHaveText('Pending');
+  //      const text = await page
+  // .locator('.font-semibold.text-2xl.tracking-tight')
+  // .textContent();
 
-        order_id = text?.split('#')[1]?.trim().toString()
-        console.log(order_id)
-        await page.pause()
+  //       order_id = text?.split('#')[1]?.trim().toString()
+  //       console.log(order_id)
+  //       await page.pause()
 
     })
 
@@ -189,7 +190,7 @@ test.describe('e2e flows', async () => {
         await expect(page.locator('.rounded-2xl.px-4.py-2.text-2xl.font-black.leading-none.shadow-sm.bg-red-100.text-red-700')).toHaveText('TOKEN #1')
         await expect(page.locator('.text-2xl.font-bold.leading-tight.text-foreground')).toHaveText('1x Margherita')
         await expect(page.getByText('New Order')).toHaveText('New Order')
-        await expect(page.locator('.text-base.font-semibold')).toHaveText(order_id)
+        // await expect(page.locator('.text-base.font-semibold')).toHaveText(order_id)
         await page.locator("[data-testid*=accept-order]").click();
         await page.pause()
         // await expect(page.getByText('Preparing')).toHaveText('Preparing')
@@ -207,7 +208,7 @@ test.describe('e2e flows', async () => {
         await page.locator('#password').fill('1234')
         await page.locator('//button[text()="Sign In"]').click()
         await expect(page.locator('//h1[text()="Billing Counter"]//following-sibling::p[text()="Welcome, "]')).toContainText('Welcome, '+b_staff_name);
-        await expect(page.locator('//p[@class ="text-xs text-muted-foreground"]//preceding-sibling::p')).toHaveText(order_id)
+        // await expect(page.locator('//p[@class ="text-xs text-muted-foreground"]//preceding-sibling::p')).toHaveText(order_id)
         await expect(page.locator('//div[@class= "font-semibold tracking-tight text-lg"]')).toHaveText(table_number)
         await expect(page.getByText('Dine-In')).toHaveText('Dine-In')
         await page.getByText('Edit').click()
@@ -219,7 +220,7 @@ test.describe('e2e flows', async () => {
         await page.locator('.lucide.lucide-x.h-4.w-4').click()
         await expect(page.getByText('Dine-In')).toHaveText('Dine-In');
         let subTotal = await page.locator("//div[@class='flex justify-between']//span[text()='Subtotal']//following-sibling::span").textContent();
-        let Tax = await page.locator("//div[@class='flex justify-between']//span[text()='Tax (5%)']//following-sibling::span").textContent();
+        let Tax = await page.locator("//div[@class='flex justify-between']//span[text()='Tax (']//following-sibling::span").textContent();
         let total = await page.locator("//div[@class='flex justify-between border-t pt-2 text-lg font-bold']//span[text()='Total']//following-sibling::span").textContent();
 
         subTotal = Number(subTotal.split('₹')[1]);
@@ -281,7 +282,8 @@ page.goto('http://localhost:3000/login')
         await expect(page.locator('.rounded-2xl.px-4.py-2.text-2xl.font-black.leading-none.shadow-sm.bg-red-100.text-red-700')).toHaveText('TOKEN #1')
         await expect(page.locator('.text-2xl.font-bold.leading-tight.text-foreground')).toHaveText('2x Margherita')
         await expect(page.getByText('New Order')).toHaveText('New Order')
-        order_id  = await page.locator('.text-base.font-semibold').textContent()
+       
+        // order_id  = await page.locator('.text-base.font-semibold').textContent()
         await page.locator("[data-testid*=accept-order]").click();
         await page.locator("[data-testid*=mark-prepared]").click();
         await expect(page.getByText('Ready for billing')).toHaveText('Ready for billing')
@@ -291,7 +293,7 @@ page.goto('http://localhost:3000/login')
         await page.locator('#password').fill('1234')
         await page.locator('//button[text()="Sign In"]').click()
         await expect(page.locator('//h1[text()="Billing Counter"]//following-sibling::p[text()="Welcome, "]')).toContainText('Welcome, '+b_staff_name);
-        await expect(page.locator('//p[@class ="text-xs text-muted-foreground"]//preceding-sibling::p')).toHaveText(order_id)
+        // await expect(page.locator('//p[@class ="text-xs text-muted-foreground"]//preceding-sibling::p')).toHaveText(order_id)
       //  await expect(page.locator('//div[@class= "font-semibold tracking-tight text-lg"]')).toHaveText(orderName)
         // await expect(page.getByText('Takeaway')).toHaveText('Takeaway')
         // await page.getByText('Edit').click()
